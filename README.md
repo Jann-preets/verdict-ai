@@ -52,3 +52,45 @@ verdict-ai/
 ├── .gitignore
 └── README.md
 
+```
+Local Setup
+1. Clone the repository
+Bash
+git clone [https://github.com/Jann-preets/verdict-ai.git](https://github.com/Jann-preets/verdict-ai.git)
+cd verdict-ai
+2. Backend Setup
+Bash
+cd backend
+python3 -m venv venv
+./venv/bin/python -m pip install fastapi uvicorn groq google-genai motor python-dotenv pydantic sse-starlette
+Create a backend/.env file:
+
+Code snippet
+GROQ_API_KEY=your_groq_api_key
+GEMINI_API_KEY=your_gemini_api_key
+MONGO_URI=your_mongodb_atlas_uri
+(Note: MONGO_URI is optional—if omitted, live debates still run without persistence.)
+
+Start the FastAPI server:
+
+Bash
+./venv/bin/python -m uvicorn main:app --reload --port 8000
+3. Frontend Setup
+Open a new terminal tab:
+
+Bash
+cd frontend
+npm install
+npm run dev
+Visit http://localhost:5173 in your browser.
+
+Roadmap
+[ ] True Pause-and-Pivot control between Round 1 and Round 2
+
+[ ] Custom Persona Builder (add/edit roles such as Security Auditor or Marketing Lead)
+
+[ ] Cloud deployment (Render for FastAPI backend, Vercel for React frontend)
+
+License
+Built as a Generative AI & Multi-Agent Orchestration project.
+
